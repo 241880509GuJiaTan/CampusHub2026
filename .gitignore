@@ -1,0 +1,90 @@
+# ========== 后端 Maven + Java ==========
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+HELP.md
+
+# Maven 本地仓库（通常位于 ~/.m2，但如果在项目内则不提交）
+.m2/   
+
+*.class
+*.jar
+*.war
+*.ear
+
+logs/
+*.log
+
+# ========== 前端 Vue 3 + Vite + Node.js ==========
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+.cache/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.env
+.env.local
+.env.*.local
+
+# ========== IDE ==========
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+.idea_modules.xml
+
+.vscode/
+*.code-workspace
+
+.settings/
+.classpath
+.project
+
+nbproject/
+nb-configuration.xml
+
+# ========== 操作系统 ==========
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+
+# ========== Docker ==========
+*.pid
+*.log
+data/
+mysql-data/
+redis-data/
+
+# ========== 测试 ==========
+coverage/
+.nyc_output/
+test-output/
+jacoco.exec
+
+# ========== 临时文件 ==========
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+
+# ========== 敏感配置（只忽略包含真实密码的文件）==========
+secrets.yml
+application-secrets.yml
+application-prod.yml
+*-secret.yml
+application-local.yml
