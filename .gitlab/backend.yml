@@ -1,0 +1,26 @@
+# 使用带 JDK 17 的 Maven 镜像
+image: maven:3.9-eclipse-temurin-17
+
+stages:
+  - compile
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository/
+
+backend-compile:
+  stage: compile
+  script:
+    - cd backend
+    - mvn clean compile
+  only:
+    - main
+    - dev1
+    - dev2
+    - dev3
+    - dev4
+  except:
+    - tags
