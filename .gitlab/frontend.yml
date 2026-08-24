@@ -1,0 +1,41 @@
+# 使用 Node.js 24 镜像
+image: node:20-alpine     
+
+stages:
+  - install
+  - lint
+  - build
+
+cache:
+  paths:
+    - frontend/node_modules/
+
+before_script:
+  - cd frontend
+
+install-deps:
+  stage: install
+  script:
+    - npm ci
+  artifacts:
+    paths:
+      - frontend/node_modules/
+    expire_in: 1 hour
+
+lint:
+  stage: lint
+  script:
+    - npm run lint
+  dependencies:
+    - install-deps
+
+build:
+  stage: build
+  script:
+    - npm run build
+  dependencies:
+    - install-deps
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 1 week

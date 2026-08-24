@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS `requirement` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '需求ID',
+    `title` VARCHAR(100) NOT NULL COMMENT '标题',
+    `description` TEXT NOT NULL COMMENT '描述',
+    `category` VARCHAR(30) NOT NULL COMMENT '分类：快递代取/学习辅导/二手交易/活动组队/其他',
+    `location` VARCHAR(100) DEFAULT NULL COMMENT '地点',
+    `expected_time` DATETIME DEFAULT NULL COMMENT '期望完成时间',
+    `reward` VARCHAR(100) DEFAULT NULL COMMENT '报酬/交换条件',
+    `status` VARCHAR(20) NOT NULL DEFAULT 'open' COMMENT '状态：open(待接单), in_progress(进行中), completed(已完成), cancelled(已取消)',
+    `publisher_id` BIGINT UNSIGNED NOT NULL COMMENT '发布者用户ID',
+    `taker_id` BIGINT UNSIGNED DEFAULT NULL COMMENT '接单者用户ID',
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    INDEX `idx_publisher` (`publisher_id`),
+    INDEX `idx_status` (`status`),
+    INDEX `idx_category` (`category`),
+    FOREIGN KEY (`publisher_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+    FOREIGN KEY (`taker_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='互助需求表';

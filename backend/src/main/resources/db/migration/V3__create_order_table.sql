@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS `order` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '订单ID',
+    `requirement_id` BIGINT UNSIGNED NOT NULL COMMENT '关联需求ID',
+    `publisher_id` BIGINT UNSIGNED NOT NULL COMMENT '发布者用户ID',
+    `taker_id` BIGINT UNSIGNED DEFAULT NULL COMMENT '接单者用户ID',
+    `status` VARCHAR(20) NOT NULL DEFAULT 'pending' COMMENT '订单状态：pending(待接单), accepted(已接单), in_progress(进行中), completed(已完成), cancelled(已取消)',
+    `publisher_confirmed` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '发布者是否确认完成',
+    `taker_confirmed` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '接单者是否确认完成',
+    `publisher_rating` INT DEFAULT NULL COMMENT '发布者对接单者的评分(1-5)',
+    `taker_rating` INT DEFAULT NULL COMMENT '接单者对发布者的评分(1-5)',
+    `publisher_comment` VARCHAR(255) DEFAULT NULL COMMENT '发布者评价',
+    `taker_comment` VARCHAR(255) DEFAULT NULL COMMENT '接单者评价',
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    INDEX `idx_requirement` (`requirement_id`),
+    INDEX `idx_publisher` (`publisher_id`),
+    INDEX `idx_taker` (`taker_id`),
+    INDEX `idx_status` (`status`),
+    FOREIGN KEY (`requirement_id`) REFERENCES `requirement`(`id`) ON DELETE CASCADE,
+    FOREIGN KEY (`publisher_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+    FOREIGN KEY (`taker_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='订单表';
